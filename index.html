@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Time</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: white;
+        }
+        .container {
+            background: url(aaron-burden-BTubi6qaY6Q-unsplash.jpg);
+            height: 730px;
+            background-position: center;
+            background-size: cover;
+            background-repeat: no-repeat;
+            display: flex;
+            flex-direction: column;
+            gap: 100px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="izdeu" style="padding: 20px 100px;">
+        <input type="text" placeholder="Enter the city..." style="width: 250px; background-color: aliceblue; padding: 6px; border: none;">
+        <button style="width: 150px; background-color: aliceblue; padding: 6px; border: none; cursor: pointer;">Search</button>
+        </div>
+        <div class="quote" style="padding: 0 100px;">
+        <p>"The science of operations, as derrived from mathematics more<br>especially, is a science of itself, and has its own abstract truth and value."</p>
+        <strong>Ada Lovelace</strong>
+        </div>
+        <div class="main" style="display: flex; flex-direction: column; padding: 0 60px;">
+            <!--
+            <div class="good" style="display: flex; align-items: center;">
+                <img src="sun (1).png" width="30px" height="30px" alt="">
+                <p>GOOD MORNING, IT'S CURRENTLY</p>
+            </div>
+            <div class="time">
+                <h1 style="font-size: 120px;">11:37</h1>
+                <h3>IN LONDON, UK</h3>
+            </div>
+        </div> -->
+    </div>
+    <script>
+        const btn = document.querySelector("button");
+        const box = document.querySelector(".main");
+        let search = document.querySelector("input")
+        const URL = "https://www.timeapi.io/api/time/current/zone?timeZone=Europe/London";
+
+        window.addEventListener("load", async function() {
+            const promise = await fetch(URL);
+            const data = await promise.json();
+            console.log(data);
+            
+            let card = document.createElement("div");
+            card.innerHTML = `<div class="main" style="display: flex; flex-direction: column; padding: 0 60px;">
+            <div class="good" style="display: flex; align-items: center;">
+                <img src="sun (1).png" width="30px" height="30px" alt="">
+                <p>GOOD MORNING, IT'S ${data.dayOfWeek}</p>
+            </div>
+            <div class="time">
+                <h1 style="font-size: 90px;">${data.time}:${data.seconds}</h1>
+                <h3>${data.timeZone}</h3>
+                <h3>${data.year}.${data.month}.${data.day}</h3>
+            </div>
+        </div>`;
+        box.appendChild(card);
+        });
+    </script>
+</body>
+</html>
